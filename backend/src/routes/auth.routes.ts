@@ -10,6 +10,6 @@ const router = Router();
 router.post("/signup", signup);
 router.get("/user/:id", getUser);
 router.delete("/user/:id", deleteUser);
-router.get("/login", login);
+router.post("/login", login);
 
 export default router;
