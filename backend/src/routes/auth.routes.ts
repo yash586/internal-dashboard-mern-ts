@@ -1,7 +1,15 @@
 import { Router } from "express";
-import { signup, getUser, deleteUser } from "../controllers/auth.controller";
+import {
+  signup,
+  getUser,
+  deleteUser,
+  login,
+} from "../controllers/auth.controller";
+
 const router = Router();
 router.post("/signup", signup);
 router.get("/user/:id", getUser);
 router.delete("/user/:id", deleteUser);
+router.get("/login", login);
+
 export default router;
