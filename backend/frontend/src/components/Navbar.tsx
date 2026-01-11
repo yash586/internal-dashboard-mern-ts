@@ -1,8 +1,12 @@
 import { useLogout } from "../hooks/useLogout";
 
-const navBar = () =>{
+const Navbar = () =>{
     const logout = useLogout();
-    return <button onClick={logout}>Logout</button>
+    return(
+        <nav>
+            <button onClick={logout}>Logout</button>
+        </nav>
+    )
 };
 
-export default navBar;
+export default Navbar;

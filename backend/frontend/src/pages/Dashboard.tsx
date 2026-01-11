@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { getProfile } from "../services/auth.service";
-import { useLogout } from "../hooks/useLogout";
+import Navbar  from "../components/Navbar";
 
 const Dashboard = () =>{
     const [user, setUser] = useState<any>(null);
-    const logout = useLogout();
+
     useEffect(() =>{
         const fetchProfile = async () =>{
             const data = await getProfile();
@@ -14,6 +14,7 @@ const Dashboard = () =>{
     },[]);
     return (
         <div>
+            <Navbar />
             <h2>Dashboard</h2>
             {user && (
                 <>
@@ -21,9 +22,6 @@ const Dashboard = () =>{
                 <p>Email: {user.email}</p>
                 </>
             )}
-            <div>
-                <button onClick={logout}>Logout</button>
-            </div>
         </div>
     )
 }
